@@ -26,7 +26,9 @@ const ANCHORS = {
   fx: '</div>\n\n</div>\n<script>\n// Spotlight-Follow: update --mx/--my from pointer position',
   lab: '  </div>\n\n</div>\n\n<script>\n/* ---- live time-based widgets (countdown ring, MM:SS, stopwatch) ---- *',
   objects: '  </div>\n</div>\n\n<script>\n/* ---- Ambient weather backdrop initializer ---- */',
-  input: '  </div>\n\n</div>\n\n<script>\nfunction copyViz(btn){',
+  // input: anchored on the wrap close itself (leading '\n' = empty first line), because an earlier batch's
+  // trailing <\/script> now sits where the last gallery's '  </div>' used to be. Stays unique after splices.
+  input: '\n</div>\n\n<script>\nfunction copyViz(btn){',
   text: '</div>\n\n</div>\n<script>\n// ---- Per-letter splitter',
   shapes: '  </div>\n</div>\n<script>\n// ---- Init: lay out per-letter shaped text',
 };

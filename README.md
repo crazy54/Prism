@@ -11,7 +11,7 @@ Prism is a library of animated facets for three surfaces: the **web** (one offli
 
 **[prism.jeremyfhall.com](https://prism.jeremyfhall.com)** · `curl -sL https://prism.jeremyfhall.com/tty`
 
-![Web facets](https://img.shields.io/badge/web%20facets-2%2C714-7555b8) ![Terminal facets](https://img.shields.io/badge/terminal%20facets-434-007652) ![Stream Deck facets](https://img.shields.io/badge/Stream%20Deck%20facets-159-965900) ![MCP](https://img.shields.io/badge/MCP-58%20tools-5a4a8a) ![Dependencies](https://img.shields.io/badge/dependencies-0-007652) ![Offline](https://img.shields.io/badge/offline-100%25-007652)
+![Web facets](https://img.shields.io/badge/web%20facets-2%2C735-7555b8) ![Terminal facets](https://img.shields.io/badge/terminal%20facets-434-007652) ![Stream Deck facets](https://img.shields.io/badge/Stream%20Deck%20facets-159-965900) ![MCP](https://img.shields.io/badge/MCP-58%20tools-5a4a8a) ![Dependencies](https://img.shields.io/badge/dependencies-0-007652) ![Offline](https://img.shields.io/badge/offline-100%25-007652)
 
 </div>
 
@@ -36,7 +36,7 @@ It ships three surfaces, and they share one family of tokens, hues, icons and la
 
 | Surface | What's in it | Where to see it | Docs |
 |---|---|---|---|
-| **Web** | **2,714** CSS/SVG facets in 15 galleries, in one HTML file (`Prism.html`) | open `Prism.html`, or [prism.jeremyfhall.com/Prism.html](https://prism.jeremyfhall.com/Prism.html) | [The web catalog](#the-web-catalog) |
+| **Web** | **2,735** CSS/SVG facets in 15 galleries, in one HTML file (`Prism.html`) | open `Prism.html`, or [prism.jeremyfhall.com/Prism.html](https://prism.jeremyfhall.com/Prism.html) | [The web catalog](#the-web-catalog) |
 | **Terminal** | **434** terminal facets in 17 galleries, drawn by [`prism-term`](./prism-term) | `curl`, live with `npx`, or [prism.jeremyfhall.com/terminal/](https://prism.jeremyfhall.com/terminal/) | [`prism-term/README.md`](./prism-term/README.md) |
 | **Stream Deck** | **159** Stream Deck facets (11 themes, 56 glyphs, live apps) for 30 devices, drawn by [`prism-deck`](./prism-deck) | the Stream Deck app (plugin, icon packs, profiles), Linux, or [prism.jeremyfhall.com/deck/](https://prism.jeremyfhall.com/deck/) | [`prism-deck/README.md`](./prism-deck/README.md) |
 
@@ -129,7 +129,7 @@ Fifteen authored galleries, listed in navigation order. That's also spectral ord
 | 474 | **Animation Lab** | Motion studies: easing, transforms, loaders, physics, keyframes | 223 |
 | 479 | **AI Working** | "Thinking" states, token streams, tool calls, model internals | 121 |
 | 483 | **Animated Objects** | Self-contained animated SVG/CSS objects, icons, 3D objects | 94 |
-| 487 | **Input Methods** | Controls, pickers, toggles, interactive input patterns | 105 |
+| 487 | **Input Methods** | Controls, pickers, toggles, interactive input patterns | 126 |
 | 492 | **Text Effects** | Gradient, neon, glitch, shimmer, kinetic, 3D/extruded text | 104 |
 | 499 | **Text Shapes** | Text arranged into arcs, rings, spirals, 3D tunnels | 55 |
 | 519 | **Maps & Geo** | Offline SVG maps, pulsing markers, great-circle arcs, choropleths, radar, telemetry | 53 |
@@ -432,7 +432,7 @@ node cli.js tools
 node cli.js start --catalog ../Prism.html
 ```
 
-`info` should report **2,714 effects across 15 galleries**, then a line for the terminal catalog and one for the Stream Deck catalog. Each is read from its island in `Prism.html`, or from `prism-term/catalog/terminal-catalog.json` / `prism-deck/catalog/deck-catalog.json` when the island is missing. If it does, the server is working. The remaining steps just tell a client *how* to launch it.
+`info` should report **2,735 effects across 15 galleries**, then a line for the terminal catalog and one for the Stream Deck catalog. Each is read from its island in `Prism.html`, or from `prism-term/catalog/terminal-catalog.json` / `prism-deck/catalog/deck-catalog.json` when the island is missing. If it does, the server is working. The remaining steps just tell a client *how* to launch it.
 
 > **Always point `--catalog` at `Prism.html`.** The `#prism-catalog` island inside it is the authoritative catalog and can be fresher than `catalog/manifest.json`. If `--catalog` is omitted, the server defaults to `../Prism.html`, falling back to `../catalog/manifest.json`.
 
@@ -648,7 +648,7 @@ This is the **JSON island**: a complete, machine-readable catalog of every web f
 ```js
 const catalog = JSON.parse(document.getElementById('prism-catalog').textContent);
 catalog._ai;          // read this first: what/howToUse/fields/count
-catalog.effects;      // 2,714 records, each with self-contained html + css
+catalog.effects;      // 2,735 records, each with self-contained html + css
 ```
 
 The terminal catalog has its own island, `#prism-terminal-catalog`, right after this one (see [The terminal JSON island](#the-terminal-json-island)). The Stream Deck catalog follows as `#prism-deck-catalog` (see [The Stream Deck JSON island](#the-stream-deck-json-island)).
