@@ -1,0 +1,1011 @@
+<style>
+/* ==== input batch 1: Choice Groups, namespaced nrd-* ==== */
+.nrd-fs{border:0;margin:0;padding:0;min-width:0;width:100%}
+.nrd-leg{display:block;width:100%;padding:0;margin:0 0 10px;font:600 10.5px/1.2 var(--rf-mono,ui-monospace,monospace);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.nrd-in{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+
+/* 1. Detent rotary */
+.nrd-dt{position:relative;width:100%;height:150px}
+.nrd-pos{position:absolute;left:50%;top:75px;display:flex;align-items:center;gap:5px;padding:5px 7px;border-radius:var(--r-sm);font:500 12.5px/1 var(--font);color:var(--muted);cursor:pointer;white-space:nowrap;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y)))}
+.nrd-pos::before{content:"";flex:none;width:4px;height:8px;margin-top:-3px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(40deg);opacity:0}
+.nrd-pos:hover{color:var(--ink)}
+.nrd-p1{--x:-78px;--y:54px}.nrd-p2{--x:-78px;--y:-54px}.nrd-p3{--x:78px;--y:-54px}.nrd-p4{--x:78px;--y:54px}
+.nrd-i1:checked ~ .nrd-p1,.nrd-i2:checked ~ .nrd-p2,.nrd-i3:checked ~ .nrd-p3,.nrd-i4:checked ~ .nrd-p4{color:var(--ink);font-weight:700}
+.nrd-i1:checked ~ .nrd-p1::before,.nrd-i2:checked ~ .nrd-p2::before,.nrd-i3:checked ~ .nrd-p3::before,.nrd-i4:checked ~ .nrd-p4::before{opacity:1}
+.nrd-i1:focus-visible ~ .nrd-p1,.nrd-i2:focus-visible ~ .nrd-p2,.nrd-i3:focus-visible ~ .nrd-p3,.nrd-i4:focus-visible ~ .nrd-p4{outline:2px solid var(--rf-focus);outline-offset:2px}
+.nrd-dial{position:absolute;left:50%;top:75px;width:80px;height:80px;margin:-40px 0 0 -40px;border-radius:50%;background:var(--panel2);border:1px solid var(--rf-line-strong);box-shadow:var(--elev-1);pointer-events:none}
+.nrd-dial::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--panel);border:1px solid var(--rf-line-control)}
+.nrd-ptr{position:absolute;inset:0;transform:rotate(45deg);transition:transform calc(var(--dur) * 1.5) cubic-bezier(.34,1.4,.64,1)}
+.nrd-ptr::before{content:"";position:absolute;left:50%;top:6px;width:3px;height:24px;margin-left:-1.5px;border-radius:2px;background:var(--accent)}
+.nrd-i1:checked ~ .nrd-dial .nrd-ptr{transform:rotate(-135deg)}
+.nrd-i2:checked ~ .nrd-dial .nrd-ptr{transform:rotate(-45deg)}
+.nrd-i3:checked ~ .nrd-dial .nrd-ptr{transform:rotate(45deg)}
+.nrd-i4:checked ~ .nrd-dial .nrd-ptr{transform:rotate(135deg)}
+.nrd-i1:focus-visible ~ .nrd-dial,.nrd-i2:focus-visible ~ .nrd-dial,.nrd-i3:focus-visible ~ .nrd-dial,.nrd-i4:focus-visible ~ .nrd-dial{box-shadow:0 0 0 3px var(--rf-focus-halo)}
+.nrd-tk{position:absolute;left:50%;top:75px;width:2px;height:6px;margin:-3px 0 0 -1px;border-radius:1px;background:var(--rf-line-control);pointer-events:none;transition:transform var(--dur) var(--ease),opacity var(--dur) var(--ease)}
+.nrd-k1{transform:rotate(-135deg) translateY(-49px)}.nrd-k2{transform:rotate(-45deg) translateY(-49px)}.nrd-k3{transform:rotate(45deg) translateY(-49px)}.nrd-k4{transform:rotate(135deg) translateY(-49px)}
+.nrd-i1:checked ~ .nrd-k1{transform:rotate(-135deg) translateY(-49px) scaleY(1.7);background:var(--accent)}
+.nrd-i2:checked ~ .nrd-k2{transform:rotate(-45deg) translateY(-49px) scaleY(1.7);background:var(--accent)}
+.nrd-i3:checked ~ .nrd-k3{transform:rotate(45deg) translateY(-49px) scaleY(1.7);background:var(--accent)}
+.nrd-i4:checked ~ .nrd-k4{transform:rotate(135deg) translateY(-49px) scaleY(1.7);background:var(--accent)}
+
+/* 2. Icon option cards */
+.nrd-cards{display:grid;gap:12px;width:100%}
+.nrd-card{position:relative}
+.nrd-cbox{position:relative;display:flex;align-items:center;gap:12px;padding:11px 14px;background:var(--panel);border:1px solid var(--rf-line-control);border-radius:var(--r-lg);cursor:pointer}
+.nrd-cbox:hover{border-color:var(--accent)}
+.nrd-ic{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:var(--r-md);background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
+.nrd-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.nrd-ct{display:grid;gap:3px;min-width:0}
+.nrd-cn{font:600 13.5px/1.2 var(--font);color:var(--ink)}
+.nrd-cs{font:400 12px/1.3 var(--font);color:var(--muted)}
+.nrd-bg{position:absolute;top:-7px;right:-7px;width:20px;height:20px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--bg);display:grid;place-items:center;opacity:0;transform:scale(.4);transition:transform var(--dur) var(--ease),opacity var(--dur) var(--ease)}
+.nrd-bg svg{width:12px;height:12px;fill:none;stroke:var(--rf-accent-ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nrd-in:checked + .nrd-cbox{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:linear-gradient(var(--rf-accent-wash),var(--rf-accent-wash)),var(--panel)}
+.nrd-in:checked + .nrd-cbox .nrd-ic{color:var(--accent);border-color:var(--rf-accent-line)}
+.nrd-in:checked + .nrd-cbox .nrd-bg{opacity:1;transform:scale(1)}
+.nrd-in:focus-visible + .nrd-cbox{outline:2px solid var(--rf-focus);outline-offset:3px}
+
+/* 3. Tuner strip */
+.nrd-tn{position:relative;display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:22px;background:var(--panel);border:1px solid var(--rf-line-strong);border-radius:var(--r-md)}
+.nrd-tl{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;height:38px;font:500 13px/1 var(--rf-mono,ui-monospace,monospace);color:var(--muted);cursor:pointer;border-radius:var(--r-sm)}
+.nrd-tl:hover{color:var(--ink)}
+.nrd-in:checked + .nrd-tl{color:var(--ink);font-weight:700}
+.nrd-in:focus-visible + .nrd-tl{outline:2px solid var(--rf-focus);outline-offset:-3px}
+.nrd-tks{position:absolute;left:0;right:0;bottom:0;height:12px;pointer-events:none;background:linear-gradient(90deg,var(--rf-line-control) 1px,transparent 1px) 0 100%/5% 5px repeat-x,linear-gradient(90deg,transparent calc(50% - 1px),var(--rf-line-control) calc(50% - 1px),var(--rf-line-control) calc(50% + 1px),transparent calc(50% + 1px)) 0 100%/20% 12px repeat-x}
+.nrd-nd{position:absolute;left:0;top:38px;bottom:0;width:20%;pointer-events:none;transition:transform calc(var(--dur) * 1.5) cubic-bezier(.34,1.3,.64,1)}
+.nrd-nd::before{content:"";position:absolute;left:50%;top:0;margin-left:-5px;border:5px solid transparent;border-top:0;border-bottom:6px solid var(--accent)}
+.nrd-nd::after{content:"";position:absolute;left:50%;top:6px;bottom:0;width:2px;margin-left:-1px;background:var(--accent)}
+.nrd-w2:checked ~ .nrd-nd{transform:translateX(100%)}
+.nrd-w3:checked ~ .nrd-nd{transform:translateX(200%)}
+.nrd-w4:checked ~ .nrd-nd{transform:translateX(300%)}
+.nrd-w5:checked ~ .nrd-nd{transform:translateX(400%)}
+
+/* 4. Count-badge tab radios */
+.nrd-tb{position:relative;display:grid;grid-template-columns:repeat(3,1fr)}
+.nrd-tab{display:flex;align-items:center;justify-content:center;gap:6px;height:42px;border-bottom:1px solid var(--rf-line-strong);font:500 13px/1 var(--font);color:var(--muted);cursor:pointer;white-space:nowrap;border-radius:var(--r-sm) var(--r-sm) 0 0}
+.nrd-tab:hover{color:var(--ink)}
+.nrd-ct2{min-width:20px;padding:3px 6px;border-radius:var(--rf-r-pill,999px);background:var(--panel2);border:1px solid var(--line);font:600 11px/1 var(--rf-mono,ui-monospace,monospace);color:var(--ink);text-align:center}
+.nrd-in:checked + .nrd-tab{color:var(--ink);font-weight:700}
+.nrd-in:checked + .nrd-tab .nrd-ct2{border-color:var(--accent);background:var(--rf-accent-wash)}
+.nrd-in:focus-visible + .nrd-tab{outline:2px solid var(--rf-focus);outline-offset:-2px}
+.nrd-bar{position:absolute;left:0;top:40px;width:33.3333%;height:2px;padding:0 8px;box-sizing:border-box;background:linear-gradient(var(--accent),var(--accent)) content-box;pointer-events:none;transition:transform calc(var(--dur) * 1.3) var(--ease)}
+.nrd-q2:checked ~ .nrd-bar{transform:translateX(100%)}
+.nrd-q3:checked ~ .nrd-bar{transform:translateX(200%)}
+.nrd-pn{display:none;grid-column:1 / -1;margin:12px 2px 0;font:400 12.5px/1.45 var(--font);color:var(--ink)}
+.nrd-q1:checked ~ .nrd-pn1,.nrd-q2:checked ~ .nrd-pn2,.nrd-q3:checked ~ .nrd-pn3{display:block}
+
+@media (prefers-reduced-motion: reduce){
+  .nrd-ptr,.nrd-tk,.nrd-bg,.nrd-nd,.nrd-bar{transition:none}
+}
+</style>
+<h3 class="sec">Choice Groups</h3>
+<div class="gallery">
+
+  <div class="tile is-new" data-ctype="input-radio" data-interact="click"><div class="stage">
+    <fieldset class="nrd-fs"><legend class="nrd-leg">Power profile</legend>
+      <div class="nrd-dt">
+        <input class="nrd-in nrd-i1" type="radio" name="nrd-profile" id="nrd-pf1" value="off">
+        <input class="nrd-in nrd-i2" type="radio" name="nrd-profile" id="nrd-pf2" value="eco">
+        <input class="nrd-in nrd-i3" type="radio" name="nrd-profile" id="nrd-pf3" value="auto" checked>
+        <input class="nrd-in nrd-i4" type="radio" name="nrd-profile" id="nrd-pf4" value="boost">
+        <label class="nrd-pos nrd-p1" for="nrd-pf1">Off</label>
+        <label class="nrd-pos nrd-p2" for="nrd-pf2">Eco</label>
+        <label class="nrd-pos nrd-p3" for="nrd-pf3">Auto</label>
+        <label class="nrd-pos nrd-p4" for="nrd-pf4">Boost</label>
+        <span class="nrd-tk nrd-k1" aria-hidden="true"></span><span class="nrd-tk nrd-k2" aria-hidden="true"></span><span class="nrd-tk nrd-k3" aria-hidden="true"></span><span class="nrd-tk nrd-k4" aria-hidden="true"></span>
+        <span class="nrd-dial" aria-hidden="true"><span class="nrd-ptr"></span></span>
+      </div>
+    </fieldset>
+  </div><div class="meta"><div class="nm">Detent Rotary Selector</div><span class="ref">.nrd-dt</span><div class="desc">A knob that snaps between four labelled detents. The pointer rotates to the checked radio; arrow keys step through the options and the active label gains weight and a tick.</div><button class="copy" onclick="copyViz(this)">Copy</button></div></div>
+
+  <div class="tile is-new" data-ctype="input-radio" data-interact="click"><div class="stage">
+    <fieldset class="nrd-fs"><legend class="nrd-leg">Deployment topology</legend>
+      <div class="nrd-cards">
+        <div class="nrd-card">
+          <input class="nrd-in" type="radio" name="nrd-topology" id="nrd-tp1" value="single" checked>
+          <label class="nrd-cbox" for="nrd-tp1">
+            <span class="nrd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="6" rx="1.5"/><rect x="4" y="13" width="16" height="6" rx="1.5"/><path d="M8 8h.01M8 16h.01"/></svg></span>
+            <span class="nrd-ct"><span class="nrd-cn">Single region</span><span class="nrd-cs">One region, lowest cost</span></span>
+            <span class="nrd-bg" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.3l2.4 2.4 4.6-5"/></svg></span>
+          </label>
+        </div>
+        <div class="nrd-card">
+          <input class="nrd-in" type="radio" name="nrd-topology" id="nrd-tp2" value="multi">
+          <label class="nrd-cbox" for="nrd-tp2">
+            <span class="nrd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="7" height="10" rx="1.5"/><rect x="14" y="7" width="7" height="10" rx="1.5"/><path d="M10 10h4M10 14h4"/></svg></span>
+            <span class="nrd-ct"><span class="nrd-cn">Multi-region</span><span class="nrd-cs">Active-active across 2+ regions</span></span>
+            <span class="nrd-bg" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.3l2.4 2.4 4.6-5"/></svg></span>
+          </label>
+        </div>
+        <div class="nrd-card">
+          <input class="nrd-in" type="radio" name="nrd-topology" id="nrd-tp3" value="edge">
+          <label class="nrd-cbox" for="nrd-tp3">
+            <span class="nrd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><circle cx="5" cy="6" r="1.5"/><circle cx="19" cy="6" r="1.5"/><circle cx="5" cy="18" r="1.5"/><circle cx="19" cy="18" r="1.5"/><path d="M6.3 7.2l3.6 3.3M17.7 7.2l-3.6 3.3M6.3 16.8l3.6-3.3M17.7 16.8l-3.6-3.3"/></svg></span>
+            <span class="nrd-ct"><span class="nrd-cn">Edge</span><span class="nrd-cs">Served from the nearest location</span></span>
+            <span class="nrd-bg" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.3l2.4 2.4 4.6-5"/></svg></span>
+          </label>
+        </div>
+      </div>
+    </fieldset>
+  </div><div class="meta"><div class="nm">Icon Option Cards</div><span class="ref">.nrd-cards</span><div class="desc">Stacked radio cards with an icon, label and muted sublabel. The selected card takes an accent border, a heavier edge and a corner check badge, so selection never rests on tint alone.</div><button class="copy" onclick="copyViz(this)">Copy</button></div></div>
+
+  <div class="tile is-new" data-ctype="input-radio" data-interact="click"><div class="stage">
+    <fieldset class="nrd-fs"><legend class="nrd-leg">Time window</legend>
+      <div class="nrd-tn">
+        <input class="nrd-in nrd-w1" type="radio" name="nrd-window" id="nrd-w1" value="1h">
+        <label class="nrd-tl" for="nrd-w1">1h</label>
+        <input class="nrd-in nrd-w2" type="radio" name="nrd-window" id="nrd-w2" value="6h">
+        <label class="nrd-tl" for="nrd-w2">6h</label>
+        <input class="nrd-in nrd-w3" type="radio" name="nrd-window" id="nrd-w3" value="24h" checked>
+        <label class="nrd-tl" for="nrd-w3">24h</label>
+        <input class="nrd-in nrd-w4" type="radio" name="nrd-window" id="nrd-w4" value="7d">
+        <label class="nrd-tl" for="nrd-w4">7d</label>
+        <input class="nrd-in nrd-w5" type="radio" name="nrd-window" id="nrd-w5" value="30d">
+        <label class="nrd-tl" for="nrd-w5">30d</label>
+        <span class="nrd-tks" aria-hidden="true"></span>
+        <span class="nrd-nd" aria-hidden="true"></span>
+      </div>
+    </fieldset>
+  </div><div class="meta"><div class="nm">Tuner Strip</div><span class="ref">.nrd-tn</span><div class="desc">A band of time-window options with a tick scale. A thin needle slides along the ticks to the checked radio, and the active value is bold as well as pointed at.</div><button class="copy" onclick="copyViz(this)">Copy</button></div></div>
+
+  <div class="tile is-new" data-ctype="input-radio" data-interact="click"><div class="stage">
+    <fieldset class="nrd-fs"><legend class="nrd-leg">Review queue</legend>
+      <div class="nrd-tb">
+        <input class="nrd-in nrd-q1" type="radio" name="nrd-queue" id="nrd-q1" value="open" checked>
+        <label class="nrd-tab" for="nrd-q1">Open <span class="nrd-ct2">12</span></label>
+        <input class="nrd-in nrd-q2" type="radio" name="nrd-queue" id="nrd-q2" value="review">
+        <label class="nrd-tab" for="nrd-q2">Review <span class="nrd-ct2">3</span></label>
+        <input class="nrd-in nrd-q3" type="radio" name="nrd-queue" id="nrd-q3" value="closed">
+        <label class="nrd-tab" for="nrd-q3">Closed <span class="nrd-ct2">48</span></label>
+        <span class="nrd-bar" aria-hidden="true"></span>
+        <p class="nrd-pn nrd-pn1">12 open changes, 4 assigned to you.</p>
+        <p class="nrd-pn nrd-pn2">3 changes waiting on a reviewer.</p>
+        <p class="nrd-pn nrd-pn3">48 changes merged or closed this month.</p>
+      </div>
+    </fieldset>
+  </div><div class="meta"><div class="nm">Count-Badge Tab Radios</div><span class="ref">.nrd-tb</span><div class="desc">Tab-styled radios that each carry a count badge. An underline bar slides to the selected tab, which also gets a heavier label and an accent-edged badge.</div><button class="copy" onclick="copyViz(this)">Copy</button></div></div>
+
+</div>
+
+<style>
+/* ==== input batch 1: Check & Multi-Select, namespaced nck-* ==== */
+.nck-vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.nck-wrap{display:flex;flex-direction:column;gap:8px;width:100%;font-family:var(--font);color:var(--ink)}
+.nck-row{position:relative;display:flex;align-items:center;gap:10px;cursor:pointer;font-size:13px;line-height:1.3;color:var(--ink)}
+.nck-box{position:relative;flex:0 0 auto;width:18px;height:18px;border-radius:var(--r-sm);border:1.5px solid var(--rf-line-control);background:var(--panel);display:inline-grid;place-items:center;transition:background var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+.nck-box svg{width:14px;height:14px;fill:none;stroke:var(--rf-accent-ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;grid-area:1/1}
+.nck-vh:focus-visible+.nck-box,.nck-vh:focus-visible+.nck-tc,.nck-vh:focus-visible+.nck-rbox,.nck-vh:focus-visible+.nck-pin{outline:2px solid var(--rf-focus);outline-offset:2px;box-shadow:0 0 0 5px var(--rf-focus-halo)}
+.nck-row:hover .nck-box,.nck-row:hover .nck-rbox{border-color:var(--accent)}
+
+/* 1. Select-all group */
+.nck-sa{background:var(--panel2);border:1px solid var(--rf-line-strong);border-radius:var(--r-lg);padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.nck-sa-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--rf-line-strong)}
+.nck-sa-head .nck-row{font-weight:600}
+.nck-sa-count{font-size:12px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.nck-sa-list{display:flex;flex-direction:column;gap:9px;padding-left:28px}
+.nck-sa .nck-tick,.nck-sa .nck-dash{opacity:0;transform:scale(.6);transform-origin:50% 50%;transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.nck-sa .nck-vh:checked+.nck-box{background:var(--accent);border-color:var(--accent)}
+.nck-sa .nck-vh:checked+.nck-box .nck-tick{opacity:1;transform:scale(1)}
+.nck-sa .nck-vh:indeterminate+.nck-box{background:var(--accent);border-color:var(--accent)}
+.nck-sa .nck-vh:indeterminate+.nck-box .nck-tick{opacity:0}
+.nck-sa .nck-vh:indeterminate+.nck-box .nck-dash{opacity:1;transform:scale(1)}
+
+/* 2. Checkbox tile card */
+.nck-tiles{display:flex;flex-direction:column;gap:8px;width:100%;font-family:var(--font)}
+.nck-tl{position:relative;display:block;cursor:pointer}
+.nck-tc{position:relative;display:block;padding:10px 40px 10px 12px;background:var(--panel2);border:1.5px solid var(--rf-line-control);border-radius:var(--r-lg);color:var(--ink);transition:background var(--dur) var(--ease),border-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+.nck-tn{display:block;font-size:13px;font-weight:600;line-height:1.3;color:var(--ink)}
+.nck-td{display:block;margin-top:2px;font-size:12px;line-height:1.35;color:var(--muted)}
+.nck-tb{position:absolute;top:10px;right:10px;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--rf-line-control);display:grid;place-items:center;background:transparent;transition:background var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+.nck-tb svg{width:12px;height:12px;fill:none;stroke:var(--rf-accent-ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.5);transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.nck-tl:hover .nck-tc{border-color:var(--accent)}
+.nck-vh:checked+.nck-tc{background:var(--rf-accent-wash);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.nck-vh:checked+.nck-tc .nck-tb{background:var(--accent);border-color:var(--accent)}
+.nck-vh:checked+.nck-tc .nck-tb svg{opacity:1;transform:scale(1)}
+
+/* 3. Radial wipe check */
+.nck-rbox{position:relative;flex:0 0 auto;width:20px;height:20px;border-radius:var(--r-sm);border:1.5px solid var(--rf-line-control);background:var(--panel);overflow:hidden;display:inline-grid;place-items:center;transition:border-color var(--dur) var(--ease)}
+.nck-rbox::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--accent);transform:scale(0);transition:transform .38s var(--ease)}
+.nck-rbox svg{position:relative;width:14px;height:14px;fill:none;stroke:var(--rf-accent-ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.nck-rbox path{stroke-dasharray:16;stroke-dashoffset:16;transition:stroke-dashoffset .3s var(--ease)}
+.nck-vh:checked+.nck-rbox{border-color:var(--accent)}
+.nck-vh:checked+.nck-rbox::before{transform:scale(1.5)}
+.nck-vh:checked+.nck-rbox path{stroke-dashoffset:0;transition-delay:.12s}
+.nck-rl{display:flex;flex-direction:column;gap:10px;padding:2px 0}
+
+/* 4. Pin toggle */
+.nck-pr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px 8px 12px;background:var(--panel2);border:1px solid var(--rf-line-strong);border-radius:var(--r-lg);font-size:13px;color:var(--ink)}
+.nck-pl{position:relative;display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;color:var(--ink);min-width:74px}
+.nck-pin{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:var(--r-md);transition:background var(--dur) var(--ease)}
+.nck-pin svg{width:18px;height:18px;fill:transparent;stroke:var(--muted);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;transform-origin:50% 90%;transition:fill var(--dur) var(--ease),stroke var(--dur) var(--ease)}
+.nck-pl:hover .nck-pin{background:var(--rf-hover)}
+.nck-pl:hover .nck-pin svg{stroke:var(--ink)}
+.nck-vh:checked+.nck-pin svg{fill:var(--accent);stroke:var(--accent);animation:nckSettle .46s var(--ease)}
+.nck-pt-on{display:none}
+.nck-vh:checked~.nck-pt-off{display:none}
+.nck-vh:checked~.nck-pt-on{display:inline}
+@keyframes nckSettle{0%{transform:scale(.7) rotate(-18deg)}55%{transform:scale(1.2) rotate(6deg)}100%{transform:scale(1) rotate(0)}}
+
+@media (prefers-reduced-motion:reduce){
+  .nck-box,.nck-sa .nck-tick,.nck-sa .nck-dash,.nck-tc,.nck-tb,.nck-tb svg,.nck-rbox,.nck-rbox::before,.nck-rbox path,.nck-pin,.nck-pin svg{transition:none!important}
+  .nck-vh:checked+.nck-pin svg{animation:none!important}
+}
+</style>
+<h3 class="sec">Check &amp; Multiselect</h3>
+<div class="gallery">
+
+  <div class="tile is-new" data-ctype="input-checkbox" data-interact="toggle"><div class="stage">
+    <div class="nck-wrap"><div class="nck-sa" data-nck-group>
+      <div class="nck-sa-head">
+        <label class="nck-row"><input type="checkbox" class="nck-vh nck-sa-all"><span class="nck-box" aria-hidden="true"><svg viewBox="0 0 16 16"><path class="nck-tick" d="M3.5 8.5l3 3 6-7"/><path class="nck-dash" d="M4 8h8"/></svg></span>Alert channels</label>
+        <span class="nck-sa-count" aria-live="polite">2 of 4 selected</span>
+      </div>
+      <div class="nck-sa-list">
+        <label class="nck-row"><input type="checkbox" class="nck-vh nck-sa-kid" checked><span class="nck-box" aria-hidden="true"><svg viewBox="0 0 16 16"><path class="nck-tick" d="M3.5 8.5l3 3 6-7"/></svg></span>Email</label>
+        <label class="nck-row"><input type="checkbox" class="nck-vh nck-sa-kid" checked><span class="nck-box" aria-hidden="true"><svg viewBox="0 0 16 16"><path class="nck-tick" d="M3.5 8.5l3 3 6-7"/></svg></span>Push</label>
+        <label class="nck-row"><input type="checkbox" class="nck-vh nck-sa-kid"><span class="nck-box" aria-hidden="true"><svg viewBox="0 0 16 16"><path class="nck-tick" d="M3.5 8.5l3 3 6-7"/></svg></span>SMS</label>
+        <label class="nck-row"><input type="checkbox" class="nck-vh nck-sa-kid"><span class="nck-box" aria-hidden="true"><svg viewBox="0 0 16 16"><path class="nck-tick" d="M3.5 8.5l3 3 6-7"/></svg></span>Webhook</label>
+      </div>
+    </div></div>
+  </div><div class="meta"><div class="nm">Select-All Group</div><span class="ref">.nck-sa</span><div class="desc">A parent checkbox over a child list. It shows a dash when only some children are checked, sets every child when toggled, and keeps a live count in ink. Use for bulk channel or permission pickers.</div><button class="copy" onclick="copyViz(this)">Copy</button></div></div>
+
+  <div class="tile is-new" data-ctype="input-checkbox" data-interact="toggle"><div class="stage">
+    <div class="nck-tiles" role="group" aria-label="Plan add-ons">
+      <label class="nck-tl"><input type="checkbox" class="nck-vh" checked><span class="nck-tc"><span class="nck-tn">Audit log</span><span class="nck-td">Keep 400 days of admin events.</span><span class="nck-tb" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span></span></label>
+      <label class="nck-tl"><input type="checkbox" class="nck-vh"><span class="nck-tc"><span class="nck-tn">SSO</span><span class="nck-td">SAML sign-in for your whole team.</span><span class="nck-tb" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span></span></label>
+      <label class="nck-tl"><input type="checkbox" class="nck-vh"><span class="nck-tc"><span class="nck-tn">Priority support</span><span class="nck-td">One-hour response on incidents.</span><span class="nck-tb" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span></span></label>
+    </div>
+  </div><div class="meta"><div class="nm">Checkbox Tile Card</div><span class="ref">.nck-tc</span><div class="desc">The whole card is the label. Checked adds a heavier accent border, a corner check badge and a soft wash, so it never relies on tint alone. Use for add-ons and plan options.</div><button class="copy" onclick="copyViz(this)">Copy</button></div></div>
+
+  <div class="tile is-new" data-ctype="input-checkbox" data-interact="toggle"><div class="stage">
+    <div class="nck-wrap nck-rl">
+      <label class="nck-row"><input type="checkbox" class="nck-vh" checked><span class="nck-rbox" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span>Run migrations on deploy</label>
+      <label class="nck-row"><input type="checkbox" class="nck-vh"><span class="nck-rbox" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span>Notify on-call channel</label>
+      <label class="nck-row"><input type="checkbox" class="nck-vh"><span class="nck-rbox" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span>Skip flaky tests</label>
+    </div>
+  </div><div class="meta"><div class="nm">Radial Wipe Check</div><span class="ref">.nck-rbox</span><div class="desc">A square check whose accent fill grows from the centre as a circle, clipped by the box, while the tick draws in. Transform and stroke only. Use for deploy and settings lists.</div><button class="copy" onclick="copyViz(this)">Copy</button></div></div>
+
+  <div class="tile is-new" data-ctype="input-checkbox" data-interact="toggle"><div class="stage">
+    <div class="nck-wrap">
+      <div class="nck-pr"><span>Staging deploys</span><label class="nck-pl"><input type="checkbox" class="nck-vh"><span class="nck-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3-1-6z"/><path d="M12 14v7"/></svg></span><span class="nck-vh-txt nck-vh">Pin Staging deploys</span><span class="nck-pt-off" aria-hidden="true">Pin</span><span class="nck-pt-on" aria-hidden="true">Pinned</span></label></div>
+      <div class="nck-pr"><span>Billing alerts</span><label class="nck-pl"><input type="checkbox" class="nck-vh" checked><span class="nck-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3-1-6z"/><path d="M12 14v7"/></svg></span><span class="nck-vh-txt nck-vh">Pin Billing alerts</span><span class="nck-pt-off" aria-hidden="true">Pin</span><span class="nck-pt-on" aria-hidden="true">Pinned</span></label></div>
+    </div>
+  </div><div class="meta"><div class="nm">Pin Toggle Checkbox</div><span class="ref">.nck-pl</span><div class="desc">An icon-only checkbox. The outlined pin fills and settles with a small scale on check, and the word beside it flips between Pin and Pinned. Use for favouriting rows or dashboards.</div><button class="copy" onclick="copyViz(this)">Copy</button></div></div>
+
+</div>
+<script>(function(){
+  document.querySelectorAll('[data-nck-group]').forEach(function(g){
+    if(g.dataset.nckInit)return; g.dataset.nckInit='1';
+    var all=g.querySelector('.nck-sa-all'),kids=g.querySelectorAll('.nck-sa-kid'),out=g.querySelector('.nck-sa-count');
+    function sync(){
+      var n=0; kids.forEach(function(k){if(k.checked)n++;});
+      all.checked=n===kids.length; all.indeterminate=n>0&&n<kids.length;
+      out.textContent=n+' of '+kids.length+' selected';
+    }
+    all.addEventListener('change',function(){kids.forEach(function(k){k.checked=all.checked;});sync();});
+    kids.forEach(function(k){k.addEventListener('change',sync);});
+    sync();
+  });
+})();</script>
+
+<style>
+/* ==== input batch 1: Tooltips & Hints, namespaced ntt-* ==== */
+.ntt-demo{position:relative;width:100%;max-width:272px;height:150px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px}
+.ntt-demo.is-tall{height:172px}
+.ntt-defs{position:absolute;width:0;height:0;overflow:hidden}
+.ntt-wrap{position:relative;display:inline-flex}
+
+/* shared tooltip surface: opacity + small translate only */
+.ntt-tip{position:absolute;z-index:3;left:50%;bottom:calc(100% + 10px);width:max-content;max-width:220px;padding:10px 12px;border-radius:var(--r-md);background:var(--panel2);border:1px solid var(--rf-line-strong);box-shadow:var(--elev-2);color:var(--ink);font:500 12px/1.45 var(--font);text-align:left;opacity:0;visibility:hidden;pointer-events:none;transform:translate(var(--ntt-x,-50%),4px);transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease),visibility 0s linear var(--dur)}
+.ntt-tip::before{content:"";position:absolute;left:0;right:0;top:100%;height:12px}
+.ntt-tip::after{content:"";position:absolute;top:100%;left:calc(var(--ntt-ax,50%) - 5px);width:10px;height:10px;margin-top:-6px;background:var(--panel2);border-right:1px solid var(--rf-line-strong);border-bottom:1px solid var(--rf-line-strong);transform:rotate(45deg)}
+.ntt-wrap:not([data-ntt-off]):is(:hover,:focus-within)>.ntt-tip,
+.ntt-wrap[data-ntt-open]:not([data-ntt-off])>.ntt-tip{opacity:1;visibility:visible;pointer-events:auto;transform:translate(var(--ntt-x,-50%),0);transition-delay:0s}
+
+/* shared trigger button */
+.ntt-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:34px;padding:0 14px;border:1px solid var(--rf-line-control);border-radius:var(--r-md);background:var(--panel2);color:var(--ink);font:600 12.5px/1 var(--font);cursor:pointer;transition:background var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+.ntt-btn:hover{background:var(--rf-hover,var(--panel2));border-color:var(--accent)}
+.ntt-btn:focus-visible{outline:2px solid var(--rf-focus);outline-offset:2px;box-shadow:0 0 0 6px var(--rf-focus-halo)}
+.ntt-btn svg{width:15px;height:15px;flex:none}
+
+/* 1. Rich Tooltip */
+.ntt-rich .ntt-btn{background:var(--accent);border-color:transparent;color:var(--rf-accent-ink);padding:0 18px}
+.ntt-rich .ntt-btn:hover{background:var(--rf-accent-hi);border-color:transparent}
+.ntt-rich .ntt-tip{width:232px;max-width:232px}
+.ntt-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ntt-title{font-weight:700;font-size:12.5px;color:var(--ink)}
+.ntt-body{margin-top:4px;color:var(--muted);font-weight:400}
+.ntt-kbd{display:inline-flex;align-items:center;gap:3px;flex:none}
+.ntt-kbd kbd{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border:1px solid var(--rf-line-strong);border-bottom-width:2px;border-radius:var(--rf-r-xs,4px);background:var(--panel);color:var(--ink);font:600 11px/1 var(--rf-mono)}
+
+/* 2. Help Dot Popover */
+.ntt-field{width:100%;display:flex;flex-direction:column;gap:8px}
+.ntt-row{display:flex;align-items:center;gap:8px}
+.ntt-lbl{font:600 12.5px/1.2 var(--font);color:var(--ink)}
+.ntt-dot{width:22px;height:22px;padding:0;border-radius:999px;border:1px solid var(--rf-line-control);background:var(--panel2);color:var(--ink);font:700 11.5px/1 var(--font);display:inline-flex;align-items:center;justify-content:center;cursor:help;transition:background var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+.ntt-dot:hover{background:var(--rf-accent-wash);border-color:var(--rf-accent-line)}
+.ntt-dot:focus-visible{outline:2px solid var(--rf-focus);outline-offset:2px;box-shadow:0 0 0 6px var(--rf-focus-halo)}
+.ntt-help .ntt-tip{width:228px;max-width:228px;bottom:calc(100% + 8px)}
+.ntt-pop-t{display:block;font-weight:700;color:var(--ink)}
+.ntt-pop-b{display:block;margin-top:3px;color:var(--muted);font-weight:400}
+.ntt-input{width:100%;height:34px;padding:0 12px;border:1px solid var(--rf-line-strong);border-radius:var(--r-md);background:var(--card);color:var(--ink);font:500 12.5px/1 var(--font)}
+.ntt-input:focus-visible{outline:2px solid var(--rf-focus);outline-offset:2px;box-shadow:0 0 0 6px var(--rf-focus-halo)}
+
+/* 3. Icon Label Tooltip */
+.ntt-bar{display:flex;flex-direction:column;align-items:center;gap:14px}
+.ntt-tools{display:flex;gap:6px;padding:5px;border:1px solid var(--rf-line-soft);border-radius:var(--r-lg);background:var(--panel)}
+.ntt-tools .ntt-btn{width:34px;padding:0}
+.ntt-tools .ntt-btn svg{width:16px;height:16px}
+.ntt-tools .ntt-tip{padding:6px 10px 6px 8px;display:flex;align-items:center;gap:7px;white-space:nowrap;bottom:calc(100% + 11px);font-weight:600}
+.ntt-tools .ntt-tip svg{width:14px;height:14px;flex:none;color:var(--muted)}
+.ntt-tools .is-neg .ntt-btn svg,.ntt-tools .is-neg .ntt-tip svg{color:var(--neg)}
+.ntt-hint{font:500 11.5px/1.3 var(--font);color:var(--muted)}
+.ntt-demo.is-bar{height:150px;align-items:center}
+
+/* 4. Edge-Aware Tooltip */
+.ntt-bound{position:relative;width:100%;height:100%;display:flex;align-items:flex-end;justify-content:space-between;border-bottom:1px dashed var(--rf-line-strong)}
+.ntt-bound .ntt-btn{margin-bottom:10px}
+.ntt-bound .ntt-tip{width:168px;max-width:168px;bottom:calc(100% + 4px)}
+.ntt-bound .ntt-wrap[data-placement="start"]>.ntt-tip{left:0;right:auto;--ntt-x:0px}
+.ntt-bound .ntt-wrap[data-placement="end"]>.ntt-tip{left:auto;right:0;--ntt-x:0px}
+.ntt-bound .ntt-wrap[data-placement="top"]>.ntt-tip{left:50%;right:auto;--ntt-x:-50%}
+.ntt-bound .ntt-wrap.is-l:not([data-placement])>.ntt-tip{left:0;--ntt-x:0px;--ntt-ax:24px}
+.ntt-bound .ntt-wrap.is-r:not([data-placement])>.ntt-tip{left:auto;right:0;--ntt-x:0px;--ntt-ax:calc(100% - 24px)}
+.ntt-bound:has(.ntt-wrap:is(:hover,:focus-within)) .ntt-wrap[data-ntt-open]:not(:is(:hover,:focus-within))>.ntt-tip{opacity:0;visibility:hidden;pointer-events:none;transform:translate(var(--ntt-x,-50%),4px)}
+.ntt-edge-tag{position:absolute;top:0;font:600 10px/1 var(--rf-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ntt-edge-tag.is-l{left:0}.ntt-edge-tag.is-r{right:0}
+
+@media (prefers-reduced-motion:reduce){
+  .ntt-tip{transition:opacity .01s linear,visibility 0s linear;transform:translate(var(--ntt-x,-50%),0)}
+  .ntt-btn,.ntt-dot{transition:none}
+}
+</style>
+<h3 class="sec">Tooltips &amp; Hints</h3>
+<div class="gallery">
+
+  <div class="tile is-new" data-ctype="tooltip" data-interact="hover"><div class="stage">
+    <div class="ntt-demo is-tall">
+      <div class="ntt-wrap ntt-rich" data-ntt-open>
+        <button type="button" class="ntt-btn" aria-describedby="ntt-rich-tip">Deploy</button>
+        <div class="ntt-tip" role="tooltip" id="ntt-rich-tip">
+          <div class="ntt-head"><span class="ntt-title">Deploy to staging</span><span class="ntt-kbd"><kbd>⌘</kbd><kbd>D</kbd></span></div>
+          <div class="ntt-body">Builds main and rolls out to 3 hosts.</div>
+        </div>
+      </div>
+    </div>
+  </div><div class="meta"><div class="nm">Rich Tooltip</div><span class="ref">.ntt-rich</span><div class="desc">A hover and focus tooltip with a bold title, one muted line and a keyboard shortcut chip. Escape dismisses it. Use it to explain a primary action and its shortcut.</div><button class="copy" onclick="copyViz(this)">Copy</button></div></div>
+
+  <div class="tile is-new" data-ctype="tooltip" data-interact="hover"><div class="stage">
+    <div class="ntt-demo is-tall">
+      <div class="ntt-field">
+        <div class="ntt-row">
+          <label class="ntt-lbl" for="ntt-ret">Retention window</label>
+          <span class="ntt-wrap ntt-help">
+            <button type="button" class="ntt-dot" aria-label="About retention window" aria-describedby="ntt-help-tip">?</button>
+            <span class="ntt-tip" role="tooltip" id="ntt-help-tip"><span class="ntt-pop-t">How long snapshots are kept</span><span class="ntt-pop-b">Older snapshots are deleted nightly. Legal holds are never removed.</span></span>
+          </span>
+        </div>
+        <input class="ntt-input" id="ntt-ret" type="text" value="30 days">
+      </div>
+    </div>
+  </div><div class="meta"><div class="nm">Help Dot Popover</div><span class="ref">.ntt-help</span><div class="desc">A form label with a small question-mark button that opens a two-line explanation on hover or focus. Escape closes it. Use it for settings that need a sentence of context.</div><button class="copy" onclick="copyViz(this)">Copy</button></div></div>
+
+  <div class="tile is-new" data-ctype="tooltip" data-interact="hover"><div class="stage">
+        <svg class="ntt-defs" aria-hidden="true" focusable="false"><defs>
+      <symbol id="ntt-i-copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 3.5v-.4A1.6 1.6 0 0 0 8.9 1.5H3.6A1.6 1.6 0 0 0 2 3.1v5.3a1.6 1.6 0 0 0 1.6 1.6h.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+      <symbol id="ntt-i-share" viewBox="0 0 16 16"><circle cx="12" cy="3.6" r="1.9" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="4" cy="8" r="1.9" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12.4" r="1.9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.7 7.1l4.6-2.6M5.7 8.9l4.6 2.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+      <symbol id="ntt-i-archive" viewBox="0 0 16 16"><rect x="1.8" y="2.6" width="12.4" height="3.4" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2.8 6v6.2a1.2 1.2 0 0 0 1.2 1.2h8a1.2 1.2 0 0 0 1.2-1.2V6M6.3 9h3.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+      <symbol id="ntt-i-trash" viewBox="0 0 16 16"><path d="M2.5 4h11M6 4V2.6h4V4M4 4l.6 8.6a1.2 1.2 0 0 0 1.2 1.1h4.4a1.2 1.2 0 0 0 1.2-1.1L12 4M6.8 6.8v4M9.2 6.8v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </defs></svg>
+    <div class="ntt-demo is-bar">
+      <div class="ntt-bar">
+        <div class="ntt-tools" role="toolbar" aria-label="Report actions">
+          <span class="ntt-wrap"><button type="button" class="ntt-btn" aria-label="Copy" aria-describedby="ntt-ic-copy"><svg aria-hidden="true"><use href="#ntt-i-copy"/></svg></button><span class="ntt-tip" role="tooltip" id="ntt-ic-copy"><svg aria-hidden="true"><use href="#ntt-i-copy"/></svg>Copy link</span></span>
+          <span class="ntt-wrap"><button type="button" class="ntt-btn" aria-label="Share" aria-describedby="ntt-ic-share"><svg aria-hidden="true"><use href="#ntt-i-share"/></svg></button><span class="ntt-tip" role="tooltip" id="ntt-ic-share"><svg aria-hidden="true"><use href="#ntt-i-share"/></svg>Share report</span></span>
+          <span class="ntt-wrap"><button type="button" class="ntt-btn" aria-label="Archive" aria-describedby="ntt-ic-archive"><svg aria-hidden="true"><use href="#ntt-i-archive"/></svg></button><span class="ntt-tip" role="tooltip" id="ntt-ic-archive"><svg aria-hidden="true"><use href="#ntt-i-archive"/></svg>Archive run</span></span>
+          <span class="ntt-wrap is-neg"><button type="button" class="ntt-btn" aria-label="Delete" aria-describedby="ntt-ic-trash"><svg aria-hidden="true"><use href="#ntt-i-trash"/></svg></button><span class="ntt-tip" role="tooltip" id="ntt-ic-trash"><svg aria-hidden="true"><use href="#ntt-i-trash"/></svg>Delete run</span></span>
+        </div>
+        <div class="ntt-hint">Hover or focus an icon</div>
+      </div>
+    </div>
+  </div><div class="meta"><div class="nm">Icon Label Tooltip</div><span class="ref">.ntt-tools</span><div class="desc">A compact icon toolbar where each button reveals a one-line tooltip with a mini icon and label. Every button keeps its own accessible name. Use it for dense action rows.</div><button class="copy" onclick="copyViz(this)">Copy</button></div></div>
+
+  <div class="tile is-new" data-ctype="tooltip" data-interact="hover"><div class="stage">
+    <div class="ntt-demo is-tall">
+      <div class="ntt-bound" data-ntt-bound>
+        <span class="ntt-edge-tag is-l">Left edge</span><span class="ntt-edge-tag is-r">Right edge</span>
+        <span class="ntt-wrap is-l" data-ntt-open><button type="button" class="ntt-btn" aria-describedby="ntt-edge-a">Region</button><span class="ntt-tip" role="tooltip" id="ntt-edge-a">Pinned to eu-west-1. Change it in Settings.</span></span>
+        <span class="ntt-wrap is-r"><button type="button" class="ntt-btn" aria-describedby="ntt-edge-b">Alerts</button><span class="ntt-tip" role="tooltip" id="ntt-edge-b">3 rules are muted until Monday morning.</span></span>
+      </div>
+    </div>
+  </div><div class="meta"><div class="nm">Edge-Aware Tooltip</div><span class="ref">.ntt-bound</span><div class="desc">Measures its container and flips placement to start, end or top so the tooltip never overflows, with the caret kept on the trigger. Use it for toolbars that hug the edges of a panel.</div><button class="copy" onclick="copyViz(this)">Copy</button></div></div>
+
+</div>
+<script>(function(){
+  function place(w){
+    var b=w.closest('.ntt-bound'),tip=w.querySelector('.ntt-tip');
+    if(!b||!tip)return;
+    var br=b.getBoundingClientRect(),wr=w.getBoundingClientRect(),tw=tip.offsetWidth,pad=6;
+    var c=wr.left-br.left+wr.width/2,p='top',ax=tw/2;
+    if(c-tw/2<pad){p='start';ax=wr.width/2;}
+    else if(c+tw/2>br.width-pad){p='end';ax=tw-wr.width/2;}
+    w.dataset.placement=p;
+    w.style.setProperty('--ntt-ax',Math.max(12,Math.min(tw-12,ax))+'px');
+  }
+  function clearOff(w){delete w.dataset.nttOff;}
+  document.querySelectorAll('.ntt-wrap').forEach(function(w){
+    if(w.dataset.nttInit)return;
+    w.dataset.nttInit='1';
+    w.addEventListener('mouseenter',function(){place(w);});
+    w.addEventListener('focusin',function(){place(w);});
+    w.addEventListener('mouseleave',function(){if(!w.matches(':focus-within'))clearOff(w);});
+    w.addEventListener('focusout',function(){if(!w.matches(':hover'))clearOff(w);});
+  });
+  document.querySelectorAll('[data-ntt-bound]').forEach(function(b){
+    if(b.dataset.nttInit)return;
+    b.dataset.nttInit='1';
+    var run=function(){b.querySelectorAll('.ntt-wrap').forEach(place);};
+    run();
+    if(window.ResizeObserver)new ResizeObserver(run).observe(b);
+    else window.addEventListener('resize',run);
+  });
+  if(!document.documentElement.dataset.nttEsc){
+    document.documentElement.dataset.nttEsc='1';
+    document.addEventListener('keydown',function(e){
+      if(e.key!=='Escape')return;
+      document.querySelectorAll('.ntt-wrap').forEach(function(w){
+        if(w.matches(':hover,:focus-within')){
+          w.removeAttribute('data-ntt-open');w.dataset.nttOff='';
+        }
+      });
+    });
+  }
+})();</script>
+
+<style>
+/* ==== input batch 1: Stateful Buttons, namespaced nbt-* ==== */
+.nbt-wrap{position:relative;width:100%;max-width:260px;display:flex;flex-direction:column;align-items:stretch;gap:10px}
+.nbt-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.nbt-hint{font-size:12px;line-height:1.5;color:var(--muted);text-align:center}
+.nbt-note{font-size:12px;line-height:1.5;color:var(--muted)}
+.nbt-ic{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* shared control base */
+.nbt-b{appearance:none;-webkit-appearance:none;margin:0;font:inherit;font-size:13px;font-weight:600;line-height:20px;letter-spacing:0;color:var(--ink);background:var(--panel2);border:1px solid var(--rf-line-control);border-radius:var(--r-md);padding:0 16px;height:40px;cursor:pointer;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;max-width:100%}
+.nbt-b:hover{border-color:var(--rf-accent-line)}
+.nbt-b:focus-visible{outline:2px solid var(--rf-focus);outline-offset:2px;box-shadow:0 0 0 5px var(--rf-focus-halo)}
+
+/* stacked state layers: one visible per data-state */
+.nbt-st{display:grid;place-items:center;overflow:hidden}
+.nbt-layer{grid-area:1/1;display:inline-flex;align-items:center;justify-content:center;gap:8px;position:relative;z-index:1;min-width:0;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .2s var(--ease),transform .2s var(--ease),visibility 0s linear .2s}
+.nbt-st[data-state="idle"]>.nbt-layer[data-for~="idle"],
+.nbt-st[data-state="holding"]>.nbt-layer[data-for~="holding"],
+.nbt-st[data-state="running"]>.nbt-layer[data-for~="running"],
+.nbt-st[data-state="done"]>.nbt-layer[data-for~="done"]{opacity:1;visibility:visible;transform:none;transition:opacity .2s var(--ease),transform .2s var(--ease),visibility 0s}
+.nbt-chk{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .32s var(--ease) .08s}
+.nbt-st[data-state="done"] .nbt-chk{stroke-dashoffset:0}
+
+/* 1. hold to confirm */
+.nbt-hold{width:100%;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.nbt-hold-fill,.nbt-hold-bar{position:absolute;left:0;top:0;bottom:0;right:0;transform:scaleX(0);transform-origin:0 50%;pointer-events:none;transition:transform .35s var(--ease)}
+.nbt-hold-fill{background:rgba(var(--neg-rgb),.3)}
+.nbt-hold-bar{top:auto;height:3px;background:var(--neg)}
+.nbt-hold[data-state="holding"]{border-color:var(--neg)}
+.nbt-hold[data-state="holding"] .nbt-hold-fill,.nbt-hold[data-state="holding"] .nbt-hold-bar{transform:scaleX(1);transition:transform 1.2s linear}
+.nbt-hold[data-state="done"]{border-color:var(--pos);background:linear-gradient(rgba(var(--pos-rgb),.16),rgba(var(--pos-rgb),.16)),var(--panel2)}
+.nbt-hold[data-state="done"] .nbt-hold-fill,.nbt-hold[data-state="done"] .nbt-hold-bar{transition:none}
+.nbt-hold .nbt-ic-del{color:var(--neg)}
+.nbt-hold .nbt-ic-ok{color:var(--pos)}
+
+/* 2. split button */
+.nbt-split-wrap{min-height:164px}
+.nbt-split{position:relative;display:flex;gap:2px}
+.nbt-split-main,.nbt-split-tog{background:var(--accent);color:var(--rf-accent-ink);border-color:var(--accent)}
+.nbt-split-main:hover,.nbt-split-tog:hover{background:var(--rf-accent-hi);border-color:var(--rf-accent-hi)}
+.nbt-split-main{flex:1;min-width:0;border-radius:var(--r-md) 3px 3px var(--r-md)}
+.nbt-split-tog{width:38px;padding:0;border-radius:3px var(--r-md) var(--r-md) 3px}
+.nbt-split-tog .nbt-ic{transition:transform .2s var(--ease)}
+.nbt-split-tog[aria-expanded="true"]{border-color:var(--rf-accent-ink)}
+.nbt-split-tog[aria-expanded="true"] .nbt-ic{transform:rotate(180deg)}
+.nbt-split-menu{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:5;margin:0;padding:4px;list-style:none;background:var(--rf-raised);border:1px solid var(--rf-line-strong);border-radius:var(--r-md);box-shadow:var(--rf-shadow-2);animation:nbtMenuIn .18s var(--ease)}
+.nbt-split-menu[hidden]{display:none}
+.nbt-split-item{appearance:none;-webkit-appearance:none;width:100%;margin:0;font:inherit;font-size:13px;line-height:20px;color:var(--ink);background:transparent;border:0;border-radius:var(--r-sm);padding:7px 10px 7px 8px;display:flex;align-items:center;gap:8px;text-align:left;cursor:pointer}
+.nbt-split-item:hover{background:var(--rf-hover)}
+.nbt-split-item:focus-visible{outline:2px solid var(--rf-focus);outline-offset:-2px;background:var(--rf-accent-wash)}
+.nbt-split-item[aria-current="true"]{font-weight:600}
+.nbt-split-tick{color:var(--accent);opacity:0}
+.nbt-split-item[aria-current="true"] .nbt-split-tick{opacity:1}
+@keyframes nbtMenuIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+/* 3. download progress */
+.nbt-dl{width:100%;height:42px}
+.nbt-dl[aria-disabled="true"]{cursor:progress;border-color:var(--rf-line-strong)}
+.nbt-dl-track{position:relative;flex:1;height:6px;border-radius:999px;background:var(--rf-line-strong);overflow:hidden}
+.nbt-dl-fill{position:absolute;left:0;top:0;bottom:0;right:0;border-radius:999px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%}
+.nbt-dl-pct{min-width:40px;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+.nbt-dl[data-state="running"] .nbt-layer[data-for~="running"]{width:100%}
+.nbt-dl[data-state="done"]{border-color:var(--pos)}
+.nbt-dl .nbt-ic-ok{color:var(--pos)}
+
+/* 4. rolling label */
+.nbt-roll-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.nbt-roll{padding:0 16px}
+.nbt-roll-clip{display:block;height:20px;overflow:hidden}
+.nbt-roll-track{display:block;transition:transform .34s var(--ease)}
+.nbt-roll-a,.nbt-roll-b{display:block;height:20px;line-height:20px;white-space:nowrap}
+.nbt-roll:hover .nbt-roll-track,.nbt-roll:focus-visible .nbt-roll-track{transform:translateY(-20px)}
+.nbt-roll .nbt-ic{transition:transform .34s var(--ease)}
+.nbt-roll:hover .nbt-ic,.nbt-roll:focus-visible .nbt-ic{transform:translateX(2px)}
+.nbt-roll-pri{background:var(--accent);color:var(--rf-accent-ink);border-color:var(--accent)}
+.nbt-roll-pri:hover,.nbt-roll-pri:focus-visible{background:var(--rf-accent-hi);border-color:var(--rf-accent-ink)}
+.nbt-roll-sec:hover,.nbt-roll-sec:focus-visible{background:var(--rf-accent-wash);border-color:var(--accent)}
+
+@media (prefers-reduced-motion:reduce){
+  .nbt-layer,.nbt-st[data-state] > .nbt-layer[data-for]{transition:none !important;transform:none !important}
+  .nbt-chk{transition:none}
+  .nbt-hold-fill,.nbt-hold-bar{transition:none}
+  .nbt-hold[data-state="holding"] .nbt-hold-fill,.nbt-hold[data-state="holding"] .nbt-hold-bar{transition:transform 1.2s steps(6,end)}
+  .nbt-split-tog .nbt-ic{transition:none}
+  .nbt-split-menu{animation:none}
+  .nbt-roll-track,.nbt-roll .nbt-ic{transition:none}
+}
+</style>
+<h3 class="sec">Stateful Buttons</h3>
+<div class="gallery">
+
+  <div class="tile is-new" data-ctype="button" data-interact="click"><div class="stage">
+    <div class="nbt-wrap">
+      <button type="button" class="nbt-b nbt-st nbt-hold" data-state="idle" aria-describedby="nbt-hold-hint">
+        <span class="nbt-hold-fill" aria-hidden="true"></span><span class="nbt-hold-bar" aria-hidden="true"></span>
+        <span class="nbt-layer" data-for="idle holding"><svg class="nbt-ic nbt-ic-del" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8h5.8l.6-8M7 7v3.5M9 7v3.5"/></svg><span>Hold to delete branch</span></span>
+        <span class="nbt-layer" data-for="done"><svg class="nbt-ic nbt-ic-ok" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path class="nbt-chk" pathLength="1" d="M3.5 8.5l3 3 6-7"/></svg><span>Deleted</span></span>
+      </button>
+      <span class="nbt-hint" id="nbt-hold-hint">Removes feature/billing-alerts. Hold 1.2 s, release to cancel.</span>
+      <span class="nbt-sr" role="status" aria-live="polite"></span>
+    </div>
+  </div><div class="meta"><div class="nm">Hold-to-Confirm Button</div><span class="ref">.nbt-hold</span><div class="desc">Destructive action that needs a deliberate 1.2 s hold by pointer, Space or Enter. Early release rewinds; completion shows a check and resets.</div><button class="copy" onclick="copyViz(this)">Copy</button></div></div>
+
+  <div class="tile is-new" data-ctype="button" data-interact="click"><div class="stage">
+    <div class="nbt-wrap nbt-split-wrap">
+      <div class="nbt-split">
+        <button type="button" class="nbt-b nbt-split-main"><svg class="nbt-ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="4.5" cy="3.5" r="1.6"/><circle cx="4.5" cy="12.5" r="1.6"/><circle cx="11.5" cy="8" r="1.6"/><path d="M4.5 5.1v5.8M4.5 5.6c0 2.3 2.4 2.4 5.4 2.4"/></svg><span class="nbt-split-label">Merge</span></button>
+        <button type="button" class="nbt-b nbt-split-tog" aria-haspopup="menu" aria-expanded="false" aria-controls="nbt-split-menu" aria-label="Choose merge method"><svg class="nbt-ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4"/></svg></button>
+        <ul class="nbt-split-menu" id="nbt-split-menu" role="menu" aria-label="Merge method" hidden>
+          <li role="none"><button type="button" role="menuitem" tabindex="-1" class="nbt-split-item" data-label="Merge" aria-current="true"><svg class="nbt-ic nbt-split-tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8.5l3 3 6-7"/></svg>Create merge commit</button></li>
+          <li role="none"><button type="button" role="menuitem" tabindex="-1" class="nbt-split-item" data-label="Squash and merge"><svg class="nbt-ic nbt-split-tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8.5l3 3 6-7"/></svg>Squash and merge</button></li>
+          <li role="none"><button type="button" role="menuitem" tabindex="-1" class="nbt-split-item" data-label="Rebase and merge"><svg class="nbt-ic nbt-split-tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8.5l3 3 6-7"/></svg>Rebase and merge</button></li>
+        </ul>
+      </div>
+      <span class="nbt-note">Method: merge commit. 3 of 3 checks passed.</span>
+      <span class="nbt-sr" role="status" aria-live="polite"></span>
+    </div>
+  </div><div class="meta"><div class="nm">Split Button</div><span class="ref">.nbt-split</span><div class="desc">Primary action plus a chevron menu of alternatives. Arrow keys move, Escape or an outside click closes, and the pick becomes the primary label.</div><button class="copy" onclick="copyViz(this)">Copy</button></div></div>
+
+  <div class="tile is-new" data-ctype="button" data-interact="click"><div class="stage">
+    <div class="nbt-wrap">
+      <button type="button" class="nbt-b nbt-st nbt-dl" data-state="idle" aria-disabled="false">
+        <span class="nbt-layer" data-for="idle"><svg class="nbt-ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2.5v7M5 7l3 3 3-3M3 12.5h10"/></svg><span>Export audit log</span></span>
+        <span class="nbt-layer" data-for="running" aria-hidden="true"><span class="nbt-dl-track"><span class="nbt-dl-fill"></span></span><span class="nbt-dl-pct">0%</span></span>
+        <span class="nbt-layer" data-for="done"><svg class="nbt-ic nbt-ic-ok" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path class="nbt-chk" pathLength="1" d="M3.5 8.5l3 3 6-7"/></svg><span>Saved</span></span>
+      </button>
+      <span class="nbt-hint">audit-2026-q2.csv, 4.2 MB</span>
+      <span class="nbt-sr" role="status" aria-live="polite"></span>
+    </div>
+  </div><div class="meta"><div class="nm">Download Progress Button</div><span class="ref">.nbt-dl</span><div class="desc">Label swaps to a filling track with a percentage, then a check and Saved. Stays focusable but inert while running; progress is announced in steps.</div><button class="copy" onclick="copyViz(this)">Copy</button></div></div>
+
+  <div class="tile is-new" data-ctype="button" data-interact="hover"><div class="stage">
+    <div class="nbt-wrap">
+      <div class="nbt-roll-row">
+        <button type="button" class="nbt-b nbt-roll nbt-roll-pri"><span class="nbt-roll-clip"><span class="nbt-roll-track"><span class="nbt-roll-a">Publish</span><span class="nbt-roll-b" aria-hidden="true">Go live</span></span></span><svg class="nbt-ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+        <button type="button" class="nbt-b nbt-roll nbt-roll-sec"><span class="nbt-roll-clip"><span class="nbt-roll-track"><span class="nbt-roll-a">Roll back</span><span class="nbt-roll-b" aria-hidden="true">Revert build</span></span></span><svg class="nbt-ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+      </div>
+      <span class="nbt-hint">Hover or focus to roll the label.</span>
+    </div>
+  </div><div class="meta"><div class="nm">Rolling Label Button</div><span class="ref">.nbt-roll</span><div class="desc">Label rolls up inside a clipped window to reveal the outcome copy on hover or focus. Both labels stay readable; reduced motion swaps instantly.</div><button class="copy" onclick="copyViz(this)">Copy</button></div></div>
+
+</div>
+<script>(function(){
+  var RM=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function live(root){return root.querySelector('.nbt-sr');}
+
+  document.querySelectorAll('.nbt-hold').forEach(function(btn){
+    if(btn.dataset.nbtInit)return; btn.dataset.nbtInit='1';
+    var say=live(btn.parentNode),t=0,r=0;
+    function set(s){btn.dataset.state=s;}
+    function finish(){set('done');say.textContent='Branch feature/billing-alerts deleted.';r=setTimeout(function(){set('idle');say.textContent='';},2000);}
+    function start(){if(btn.dataset.state!=='idle')return;set('holding');t=setTimeout(finish,1200);}
+    function cancel(){if(btn.dataset.state!=='holding')return;clearTimeout(t);set('idle');}
+    btn.addEventListener('pointerdown',function(e){if(e.button===0)start();});
+    ['pointerup','pointerleave','pointercancel','blur'].forEach(function(n){btn.addEventListener(n,cancel);});
+    btn.addEventListener('contextmenu',function(e){e.preventDefault();});
+    btn.addEventListener('keydown',function(e){if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();start();}});
+    btn.addEventListener('keyup',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();cancel();}});
+    btn.addEventListener('click',function(e){if(e.detail===0&&btn.dataset.state==='idle'){clearTimeout(t);finish();}});
+  });
+
+  document.querySelectorAll('.nbt-split').forEach(function(root){
+    if(root.dataset.nbtInit)return; root.dataset.nbtInit='1';
+    var main=root.querySelector('.nbt-split-main'),tog=root.querySelector('.nbt-split-tog'),menu=root.querySelector('.nbt-split-menu');
+    var items=[].slice.call(menu.querySelectorAll('[role="menuitem"]')),lbl=root.querySelector('.nbt-split-label');
+    var wrap=root.parentNode,note=wrap.querySelector('.nbt-note'),say=live(wrap),cur=0;
+    function isOpen(){return !menu.hidden;}
+    function open(i){menu.hidden=false;tog.setAttribute('aria-expanded','true');items[i].tabIndex=0;items[i].focus();}
+    function close(back){menu.hidden=true;tog.setAttribute('aria-expanded','false');items.forEach(function(it){it.tabIndex=-1;});if(back)tog.focus();}
+    function pick(i){
+      cur=i;items.forEach(function(it,k){if(k===i)it.setAttribute('aria-current','true');else it.removeAttribute('aria-current');});
+      lbl.textContent=items[i].dataset.label;
+      note.textContent='Method: '+items[i].textContent.trim().toLowerCase()+'. 3 of 3 checks passed.';
+      say.textContent='Merge method set to '+items[i].textContent.trim()+'.';close(true);
+    }
+    function go(from,d){var n=(from+d+items.length)%items.length;items[from].tabIndex=-1;items[n].tabIndex=0;items[n].focus();}
+    tog.addEventListener('click',function(){if(isOpen())close(true);else open(cur);});
+    tog.addEventListener('keydown',function(e){
+      if(e.key==='ArrowDown'){e.preventDefault();open(cur);}
+      else if(e.key==='ArrowUp'){e.preventDefault();open(items.length-1);}
+    });
+    main.addEventListener('click',function(){say.textContent=lbl.textContent+' queued for pull request 482.';note.textContent='Queued: '+lbl.textContent.toLowerCase()+'.';});
+    items.forEach(function(it,i){it.addEventListener('click',function(){pick(i);});});
+    menu.addEventListener('keydown',function(e){
+      var i=items.indexOf(document.activeElement);if(i<0)return;
+      if(e.key==='ArrowDown'){e.preventDefault();go(i,1);}
+      else if(e.key==='ArrowUp'){e.preventDefault();go(i,-1);}
+      else if(e.key==='Home'){e.preventDefault();go(i,-i);}
+      else if(e.key==='End'){e.preventDefault();go(i,items.length-1-i);}
+      else if(e.key==='Escape'){e.preventDefault();close(true);}
+      else if(e.key==='Tab'){close(false);}
+    });
+    document.addEventListener('pointerdown',function(e){if(isOpen()&&!root.contains(e.target))close(false);});
+  });
+
+  document.querySelectorAll('.nbt-dl').forEach(function(btn){
+    if(btn.dataset.nbtInit)return; btn.dataset.nbtInit='1';
+    var fill=btn.querySelector('.nbt-dl-fill'),pct=btn.querySelector('.nbt-dl-pct'),say=live(btn.parentNode);
+    var DUR=2000,mark=0;
+    function set(s){btn.dataset.state=s;btn.setAttribute('aria-disabled',s==='running'?'true':'false');if(s==='running')btn.setAttribute('aria-label','Exporting audit log');else btn.removeAttribute('aria-label');}
+    function paint(p){
+      if(RM)p=Math.round(p*10)/10;
+      fill.style.transform='scaleX('+p+')';pct.textContent=Math.round(p*100)+'%';
+      var q=Math.floor(p*4);if(q>mark&&q<4){mark=q;say.textContent='Exporting, '+(q*25)+' percent.';}
+    }
+    function finish(){
+      set('done');say.textContent='Audit log saved.';
+      setTimeout(function(){set('idle');paint(0);mark=0;say.textContent='';},1800);
+    }
+    function run(t0){
+      function tick(now){
+        var p=Math.min(1,(now-t0)/DUR),e=1-Math.pow(1-p,1.7);
+        paint(e);if(p<1)requestAnimationFrame(tick);else finish();
+      }
+      requestAnimationFrame(tick);
+    }
+    btn.addEventListener('click',function(){
+      if(btn.dataset.state!=='idle')return;
+      set('running');mark=0;say.textContent='Export started.';paint(0);run(performance.now());
+    });
+  });
+})();</script>
+
+<style>
+/* ==== input batch 1: Forms & Cards, namespaced nfm-* ==== */
+.nfm-card{width:100%;display:flex;flex-direction:column;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px;box-shadow:var(--elev-1)}
+.nfm-card,.nfm-card *,.nfm-comp,.nfm-comp *{box-sizing:border-box}
+.nfm-ttl{margin:0;font:700 15px/1.3 var(--font);color:var(--ink);letter-spacing:-.01em}
+.nfm-sub{margin:0;font:400 12px/1.5 var(--font);color:var(--muted)}
+.nfm-ic{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nfm-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* fields */
+.nfm-fld{display:flex;flex-direction:column;gap:6px;min-width:0}
+.nfm-lbl{font:600 12px/1.25 var(--font);color:var(--ink)}
+.nfm-ctl{position:relative;display:block}
+.nfm-in{width:100%;height:38px;background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:var(--r-md);padding:0 32px 0 11px;font:400 13px/1 var(--font);box-shadow:inset 0 -1px 0 var(--rf-line-control);transition:border-color var(--dur) var(--ease)}
+.nfm-in::placeholder{color:var(--dim)}
+.nfm-in:hover{border-color:var(--rf-line-strong)}
+.nfm-in:focus-visible{outline:2px solid var(--rf-focus);outline-offset:2px;border-color:var(--rf-focus)}
+.nfm-in[aria-invalid="true"]{border-color:var(--neg);box-shadow:inset 0 -1px 0 var(--neg)}
+.nfm-msg{display:flex;gap:6px;align-items:flex-start;font:400 12px/1.4 var(--font);color:var(--ink)}
+.nfm-msg[hidden]{display:none}
+.nfm-msg .nfm-ic{color:var(--neg);margin-top:1px}
+.nfm-okg{position:absolute;right:11px;top:50%;margin-top:-7px;color:var(--pos);display:none;pointer-events:none}
+.nfm-fld.is-ok .nfm-okg{display:block}
+.nfm-shake{animation:nfmShake .36s var(--ease) 1}
+@keyframes nfmShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+
+/* buttons */
+.nfm-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;padding:0 14px;border-radius:var(--r-md);border:1px solid transparent;font:600 13px/1 var(--font);cursor:pointer;transition:background-color var(--dur) var(--ease),border-color var(--dur) var(--ease),color var(--dur) var(--ease)}
+.nfm-btn:focus-visible,.nfm-ib:focus-visible,.nfm-link:focus-visible{outline:2px solid var(--rf-focus);outline-offset:2px}
+.nfm-pri{background:var(--accent);color:var(--rf-accent-ink)}
+.nfm-pri:hover{background:var(--rf-accent-hi)}
+.nfm-neg{background:var(--neg);color:var(--rf-accent-ink)}
+.nfm-neg:disabled{background:transparent;border:1px dashed var(--rf-line-strong);color:var(--muted);cursor:not-allowed}
+.nfm-full{width:100%}
+.nfm-link{align-self:flex-start;background:none;border:0;padding:0;margin:0;font:500 12px/1.3 var(--font);color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;border-radius:var(--r-sm)}
+
+/* sign-in states */
+.nfm-spin,.nfm-chk{display:none}
+.nfm-spin{width:14px;height:14px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:nfmSpin .8s linear infinite}
+.nfm-chk path{stroke-dasharray:20;stroke-dashoffset:0;animation:nfmDraw .4s var(--ease) both}
+.nfm-btn[data-state="busy"] .nfm-spin{display:inline-block}
+.nfm-btn[data-state="done"]{background:var(--pos);color:var(--rf-accent-ink)}
+.nfm-btn[data-state="done"] .nfm-chk{display:inline-block}
+@keyframes nfmSpin{to{transform:rotate(360deg)}}
+@keyframes nfmDraw{from{stroke-dashoffset:20}to{stroke-dashoffset:0}}
+
+/* registration meter */
+.nfm-mrow{display:flex;align-items:center;gap:8px}
+.nfm-meter{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.nfm-meter i{height:4px;border-radius:2px;background:var(--rf-line-strong)}
+.nfm-meter[data-s="1"] i:nth-child(1){background:var(--neg)}
+.nfm-meter[data-s="2"] i:nth-child(-n+2){background:var(--warn)}
+.nfm-meter[data-s="3"] i{background:var(--pos)}
+.nfm-ml{font:400 11px/1.2 var(--font);color:var(--muted);min-width:76px;text-align:right}
+.nfm-note{min-height:18px;font:500 12px/1.4 var(--font);color:var(--ink)}
+.nfm-nt{display:flex;align-items:center;gap:6px}
+.nfm-nt[hidden]{display:none}
+.nfm-nt .nfm-ic{color:var(--pos)}
+
+/* plan card */
+.nfm-plan{border-color:var(--rf-accent-line);gap:14px}
+.nfm-ph{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.nfm-badge{display:inline-flex;align-items:center;gap:5px;padding:2px 9px 2px 7px;border-radius:var(--rf-r-pill);border:1px solid var(--rf-accent-line);background:var(--rf-accent-wash);color:var(--ink);font:600 10.5px/1.5 var(--font);letter-spacing:.02em;white-space:nowrap}
+.nfm-badge svg{width:9px;height:9px;fill:var(--accent);stroke:none}
+.nfm-price{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.nfm-price b{font:700 28px/1 var(--font);letter-spacing:-.03em;color:var(--ink)}
+.nfm-price span{font:400 12px/1.3 var(--font);color:var(--muted)}
+.nfm-tag{margin-top:6px}
+.nfm-feat{list-style:none;margin:0;padding:12px 0 0;border-top:1px solid var(--line);display:grid;gap:9px}
+.nfm-feat li{display:flex;align-items:center;gap:9px;font:400 12.5px/1.35 var(--font);color:var(--ink)}
+.nfm-feat .nfm-ic{color:var(--pos)}
+.nfm-feat li.is-off{color:var(--muted)}
+.nfm-feat li.is-off .nfm-ic{color:var(--muted)}
+
+/* destructive confirm */
+.nfm-dh{display:flex;gap:11px;align-items:flex-start}
+.nfm-warn{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:var(--r-md);border:1px solid var(--neg);background:rgba(var(--neg-rgb),.12);color:var(--neg)}
+.nfm-warn .nfm-ic{width:18px;height:18px}
+.nfm-dh .nfm-sub{color:var(--ink);margin-top:3px}
+.nfm-code{font:500 12px/1.2 var(--rf-mono);background:var(--panel2);border:1px solid var(--line);border-radius:var(--rf-r-xs);padding:1px 5px;color:var(--ink)}
+.nfm-row{display:flex;gap:8px;justify-content:flex-end}
+.nfm-row .nfm-btn{height:34px}
+
+/* composer */
+.nfm-comp{width:100%;display:flex;flex-direction:column;gap:8px}
+.nfm-bar{display:flex;align-items:flex-end;gap:4px;background:var(--panel2);border:1px solid var(--line);border-radius:var(--r-lg);padding:6px;box-shadow:inset 0 -1px 0 var(--rf-line-control)}
+.nfm-bar:focus-within{border-color:var(--rf-focus);outline:2px solid var(--rf-focus);outline-offset:2px}
+.nfm-ta{flex:1;min-width:0;resize:none;border:0;outline:0;background:transparent;color:var(--ink);font:400 13px/1.45 var(--font);padding:7px 4px;min-height:34px;max-height:96px;overflow-y:auto;field-sizing:content}
+@supports not (field-sizing:content){.nfm-ta{height:56px}}
+.nfm-ta::placeholder{color:var(--dim)}
+.nfm-ib{position:relative;flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:var(--r-md);border:1px solid transparent;background:transparent;color:var(--muted);cursor:pointer;transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease)}
+.nfm-ib:hover{background:var(--rf-hover);color:var(--ink)}
+.nfm-ib .nfm-ic{width:16px;height:16px}
+.nfm-sendb{background:var(--accent);color:var(--rf-accent-ink)}
+.nfm-sendb:hover{background:var(--rf-accent-hi);color:var(--rf-accent-ink)}
+.nfm-sendb:disabled{background:transparent;border:1px dashed var(--rf-line-strong);color:var(--muted);cursor:not-allowed}
+.nfm-sendw{position:relative;flex:none}
+.nfm-fly{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0;color:var(--accent)}
+.nfm-fly .nfm-ic{width:16px;height:16px}
+.nfm-comp.is-fly .nfm-fly{animation:nfmFly .7s var(--ease) 1 both}
+@keyframes nfmFly{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(8px,-30px) scale(.8)}}
+.nfm-hint,.nfm-sent{min-height:18px;display:flex;align-items:center;gap:6px;font:400 11px/1.4 var(--font);color:var(--muted)}
+.nfm-hint span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nfm-sent{display:none;color:var(--ink);font-weight:600}
+.nfm-sent .nfm-ic{color:var(--pos)}
+.nfm-comp.is-sent .nfm-hint{display:none}
+.nfm-comp.is-sent .nfm-sent{display:flex}
+
+@media (prefers-reduced-motion: reduce){
+  .nfm-shake,.nfm-spin,.nfm-chk path,.nfm-comp.is-fly .nfm-fly{animation:none}
+  .nfm-spin{border-right-color:currentColor;border-top-color:transparent}
+  .nfm-comp.is-fly .nfm-fly{opacity:0}
+  .nfm-in,.nfm-btn,.nfm-ib{transition:none}
+}
+</style>
+<h3 class="sec">Forms &amp; Cards</h3>
+<div class="gallery">
+
+  <div class="tile is-new" data-ctype="input-text" data-interact="click"><div class="stage">
+    <form class="nfm-card nfm-signin" novalidate aria-labelledby="nfm-si-t">
+      <div><h4 class="nfm-ttl" id="nfm-si-t">Sign in to Console</h4><p class="nfm-sub">Use your work account to continue.</p></div>
+      <div class="nfm-fld">
+        <label class="nfm-lbl" for="nfm-si-em">Work email</label>
+        <span class="nfm-ctl"><input class="nfm-in" id="nfm-si-em" name="email" type="email" autocomplete="email" value="ops@acme.dev" aria-describedby="nfm-si-em-m"></span>
+        <div class="nfm-msg" id="nfm-si-em-m" hidden><svg class="nfm-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.8v3.6M8 11v.01"/></svg><span class="nfm-mt"></span></div>
+      </div>
+      <div class="nfm-fld">
+        <label class="nfm-lbl" for="nfm-si-pw">Password</label>
+        <span class="nfm-ctl"><input class="nfm-in" id="nfm-si-pw" name="password" type="password" autocomplete="current-password" aria-describedby="nfm-si-pw-m"></span>
+        <div class="nfm-msg" id="nfm-si-pw-m" hidden><svg class="nfm-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.8v3.6M8 11v.01"/></svg><span class="nfm-mt"></span></div>
+      </div>
+      <button class="nfm-btn nfm-pri nfm-full nfm-main" type="submit"><span class="nfm-spin" aria-hidden="true"></span><svg class="nfm-ic nfm-chk" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.3 3.2L13 4.6"/></svg><span class="nfm-bt">Sign in</span></button>
+      <button class="nfm-link" type="button">Forgot password?</button>
+      <span class="nfm-sr" role="status"></span>
+    </form>
+  </div><div class="meta"><div class="nm">Sign-In Card</div><span class="ref">.nfm-signin</span><div class="desc">Email and password card. Empty fields get an icon plus a text error. A valid submit shows an inline spinner, then a check, then resets. Nothing leaves the page.</div><button class="copy" onclick="copyViz(this)">Copy</button></div></div>
+
+  <div class="tile is-new" data-ctype="input-text" data-interact="focus"><div class="stage">
+    <form class="nfm-card nfm-reg" novalidate aria-labelledby="nfm-rg-t">
+      <div><h4 class="nfm-ttl" id="nfm-rg-t">Create your workspace</h4><p class="nfm-sub">Each field is checked when you leave it.</p></div>
+      <div class="nfm-fld">
+        <label class="nfm-lbl" for="nfm-rg-nm">Full name</label>
+        <span class="nfm-ctl"><input class="nfm-in" id="nfm-rg-nm" name="name" type="text" autocomplete="name" placeholder="Your full name" aria-describedby="nfm-rg-nm-m"><svg class="nfm-ic nfm-okg" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.3 3.2L13 4.6"/></svg></span>
+        <div class="nfm-msg" id="nfm-rg-nm-m" hidden><svg class="nfm-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.8v3.6M8 11v.01"/></svg><span class="nfm-mt"></span></div>
+      </div>
+      <div class="nfm-fld is-ok">
+        <label class="nfm-lbl" for="nfm-rg-em">Work email</label>
+        <span class="nfm-ctl"><input class="nfm-in" id="nfm-rg-em" name="email" type="email" autocomplete="email" value="ops@acme.dev" aria-invalid="false" aria-describedby="nfm-rg-em-m"><svg class="nfm-ic nfm-okg" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.3 3.2L13 4.6"/></svg></span>
+        <div class="nfm-msg" id="nfm-rg-em-m" hidden><svg class="nfm-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.8v3.6M8 11v.01"/></svg><span class="nfm-mt"></span></div>
+      </div>
+      <div class="nfm-fld">
+        <label class="nfm-lbl" for="nfm-rg-pw">Password</label>
+        <span class="nfm-ctl"><input class="nfm-in" id="nfm-rg-pw" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" aria-describedby="nfm-rg-pw-m nfm-rg-ml"><svg class="nfm-ic nfm-okg" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.3 3.2L13 4.6"/></svg></span>
+        <div class="nfm-msg" id="nfm-rg-pw-m" hidden><svg class="nfm-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.8v3.6M8 11v.01"/></svg><span class="nfm-mt"></span></div>
+        <div class="nfm-mrow"><div class="nfm-meter" data-s="0" aria-hidden="true"><i></i><i></i><i></i></div><span class="nfm-ml" id="nfm-rg-ml" aria-live="polite">Strength: not set</span></div>
+      </div>
+      <button class="nfm-btn nfm-pri nfm-full" type="submit">Create account</button>
+      <div class="nfm-note" role="status"><span class="nfm-nt" hidden><svg class="nfm-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.3 3.2L13 4.6"/></svg>Account created</span></div>
+    </form>
+  </div><div class="meta"><div class="nm">Inline-Validated Registration</div><span class="ref">.nfm-reg</span><div class="desc">Validates each field on blur. Invalid fields shake once and show an icon plus message with aria-invalid; valid ones get a check. A three-segment meter rates the password.</div><button class="copy" onclick="copyViz(this)">Copy</button></div></div>
+
+  <div class="tile is-new" data-ctype="callout" data-interact="static"><div class="stage">
+    <article class="nfm-card nfm-plan" aria-labelledby="nfm-pl-t">
+      <div class="nfm-ph"><h4 class="nfm-ttl" id="nfm-pl-t">Team</h4><span class="nfm-badge"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0l1.2 3.8L10 5 6.2 6.2 5 10 3.8 6.2 0 5l3.8-1.2z"/></svg>Recommended</span></div>
+      <div><div class="nfm-price"><b>$24</b><span>/ seat / mo</span></div><p class="nfm-sub nfm-tag">For squads that ship and review together.</p></div>
+      <ul class="nfm-feat">
+        <li><svg class="nfm-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.3 3.2L13 4.6"/></svg>Unlimited projects</li>
+        <li><svg class="nfm-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.3 3.2L13 4.6"/></svg>50 GB artifact storage</li>
+        <li><svg class="nfm-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.3 3.2L13 4.6"/></svg>Role-based access control</li>
+        <li><svg class="nfm-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.3 3.2L13 4.6"/></svg>Audit log export</li>
+        <li class="is-off"><svg class="nfm-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9"/></svg><span class="nfm-sr">Not included: </span>Dedicated support</li>
+      </ul>
+      <button class="nfm-btn nfm-pri nfm-full" type="button">Start 14-day trial</button>
+    </article>
+  </div><div class="meta"><div class="nm">Plan Card With Checklist</div><span class="ref">.nfm-plan</span><div class="desc">Pricing card with a tinted Recommended badge, check rows for included features and a muted dash row for what the plan leaves out.</div><button class="copy" onclick="copyViz(this)">Copy</button></div></div>
+
+  <div class="tile is-new" data-ctype="alert" data-interact="click"><div class="stage">
+    <form class="nfm-card nfm-del" novalidate role="group" aria-labelledby="nfm-dl-t">
+      <div class="nfm-dh">
+        <span class="nfm-warn"><svg class="nfm-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2l6.3 11H1.7z"/><path d="M8 6.6v3.2M8 11.8v.01"/></svg></span>
+        <div><h4 class="nfm-ttl" id="nfm-dl-t">Delete workspace</h4><p class="nfm-sub" id="nfm-dl-d">This permanently removes 14 projects, 3 environments and all deploy history. It cannot be undone.</p></div>
+      </div>
+      <div class="nfm-fld">
+        <label class="nfm-lbl" for="nfm-dl-in">Type <span class="nfm-code">acme-prod</span> to confirm</label>
+        <span class="nfm-ctl"><input class="nfm-in" id="nfm-dl-in" type="text" autocomplete="off" spellcheck="false" placeholder="acme-prod" data-nfm-want="acme-prod" aria-describedby="nfm-dl-d"><svg class="nfm-ic nfm-okg" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.3 3.2L13 4.6"/></svg></span>
+      </div>
+      <div class="nfm-row"><button class="nfm-btn nfm-pri" type="button">Cancel</button><button class="nfm-btn nfm-neg" type="submit" disabled>Delete</button></div>
+      <div class="nfm-note" role="status"><span class="nfm-nt" hidden><svg class="nfm-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.3 3.2L13 4.6"/></svg>Deletion queued (demo only)</span></div>
+    </form>
+  </div><div class="meta"><div class="nm">Destructive Confirm Card</div><span class="ref">.nfm-del</span><div class="desc">Type-to-confirm delete. The danger button stays disabled until the name matches exactly, and Cancel is the filled, safe action.</div><button class="copy" onclick="copyViz(this)">Copy</button></div></div>
+
+  <div class="tile is-new" data-ctype="input-text" data-interact="click"><div class="stage">
+    <form class="nfm-comp" novalidate>
+      <label class="nfm-sr" for="nfm-cm-ta">Message</label>
+      <div class="nfm-bar">
+        <button class="nfm-ib nfm-attach" type="button" aria-label="Attach file"><svg class="nfm-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 7.4l-5 5a3.2 3.2 0 01-4.5-4.5l5.2-5.2a2.1 2.1 0 013 3L6.7 10.8a1 1 0 01-1.5-1.5l4.7-4.7"/></svg></button>
+        <input class="nfm-file" type="file" hidden tabindex="-1">
+        <textarea class="nfm-ta" id="nfm-cm-ta" rows="1" placeholder="Message #deploys">Rolling back build 4821 on staging.</textarea>
+        <span class="nfm-sendw"><button class="nfm-ib nfm-sendb" type="submit" aria-label="Send message"><svg class="nfm-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M14 2L7 9M14 2l-4.5 12-2.5-5-5-2.5z"/></svg></button><span class="nfm-fly" aria-hidden="true"><svg class="nfm-ic" viewBox="0 0 16 16"><path d="M14 2L7 9M14 2l-4.5 12-2.5-5-5-2.5z"/></svg></span></span>
+      </div>
+      <div role="status"><div class="nfm-hint"><span class="nfm-ht">Enter to send, Shift+Enter for a new line</span></div><div class="nfm-sent"><svg class="nfm-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.3 3.2L13 4.6"/></svg>Sent</div></div>
+    </form>
+  </div><div class="meta"><div class="nm">Message Composer</div><span class="ref">.nfm-comp</span><div class="desc">Auto-growing textarea with attach and send. Send stays disabled for blank text. Enter sends, Shift+Enter adds a line, and the send icon flies off as Sent confirms.</div><button class="copy" onclick="copyViz(this)">Copy</button></div></div>
+
+</div>
+<script>(function(){
+  function msgOf(i){return i.closest('.nfm-fld').querySelector('.nfm-msg');}
+  function setBad(i,t){
+    var f=i.closest('.nfm-fld'),m=msgOf(i);
+    i.setAttribute('aria-invalid','true');
+    m.querySelector('.nfm-mt').textContent=t;m.hidden=false;f.classList.remove('is-ok');
+  }
+  function setGood(i){
+    var m=msgOf(i);
+    i.setAttribute('aria-invalid','false');
+    m.querySelector('.nfm-mt').textContent='';m.hidden=true;i.closest('.nfm-fld').classList.add('is-ok');
+  }
+  function clearState(i){
+    var m=msgOf(i);
+    i.removeAttribute('aria-invalid');
+    m.querySelector('.nfm-mt').textContent='';m.hidden=true;i.closest('.nfm-fld').classList.remove('is-ok');
+  }
+  function shake(i){
+    var c=i.closest('.nfm-ctl');
+    c.classList.remove('nfm-shake');void c.offsetWidth;c.classList.add('nfm-shake');
+    setTimeout(function(){c.classList.remove('nfm-shake');},450);
+  }
+
+  function runSignin(f,btn){
+    var t=btn.querySelector('.nfm-bt'),live=f.querySelector('[role=status]');
+    btn.dataset.state='busy';btn.setAttribute('aria-busy','true');t.textContent='Signing in\u2026';live.textContent='Signing in';
+    setTimeout(function(){btn.dataset.state='done';btn.removeAttribute('aria-busy');t.textContent='Signed in';live.textContent='Signed in';},1200);
+    setTimeout(function(){delete btn.dataset.state;t.textContent='Sign in';live.textContent='';f.reset();},3000);
+  }
+  function initSignin(f){
+    var btn=f.querySelector('.nfm-main'),ins=[].slice.call(f.querySelectorAll('.nfm-in'));
+    var say={email:'Enter your work email.',password:'Enter your password.'};
+    ins.forEach(function(i){i.addEventListener('input',function(){clearState(i);});});
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      if(btn.dataset.state)return;
+      var bad=ins.filter(function(i){if(i.value.trim())return false;setBad(i,say[i.name]);return true;});
+      if(bad.length){bad[0].focus();return;}
+      runSignin(f,btn);
+    });
+  }
+
+  var rules={
+    name:function(v){return v.trim().length>=2?'':'Enter your full name.';},
+    email:function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())?'':'Enter a valid email, like ops@acme.dev.';},
+    password:function(v){return v.length>=8?'':'Use at least 8 characters.';}
+  };
+  function check(i,fx){
+    var m=rules[i.name](i.value);
+    if(m){setBad(i,m);if(fx)shake(i);return false;}
+    setGood(i);return true;
+  }
+  function score(v){
+    if(!v)return 0;
+    var s=0;
+    if(v.length>=8)s++;
+    if(/[a-z]/.test(v)&&/[A-Z]/.test(v)&&/\d/.test(v))s++;
+    if(v.length>=12||/[^A-Za-z0-9]/.test(v))s++;
+    return Math.max(s,1);
+  }
+  function initReg(f){
+    var ins=[].slice.call(f.querySelectorAll('.nfm-in')),meter=f.querySelector('.nfm-meter'),ml=f.querySelector('.nfm-ml'),nt=f.querySelector('.nfm-nt');
+    var names=['not set','weak','fair','strong'];
+    f.addEventListener('focusout',function(e){if(rules.hasOwnProperty(e.target.name))check(e.target,true);});
+    f.addEventListener('input',function(e){
+      var i=e.target;
+      if(i.name==='password'){var s=score(i.value);meter.dataset.s=s;ml.textContent='Strength: '+names[s];}
+      if(i.getAttribute('aria-invalid')==='true')check(i,false);
+    });
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var bad=ins.filter(function(i){return !check(i,true);});
+      if(bad.length){bad[0].focus();return;}
+      nt.hidden=false;
+      setTimeout(function(){nt.hidden=true;},2000);
+    });
+  }
+
+  function initDel(f){
+    var inp=f.querySelector('.nfm-in'),del=f.querySelector('.nfm-neg'),cx=f.querySelector('.nfm-pri'),nt=f.querySelector('.nfm-nt');
+    var fld=inp.closest('.nfm-fld');
+    function sync(){var ok=inp.value===inp.getAttribute('data-nfm-want');del.disabled=!ok;fld.classList.toggle('is-ok',ok);}
+    inp.addEventListener('input',sync);
+    cx.addEventListener('click',function(){inp.value='';sync();});
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      if(del.disabled)return;
+      nt.hidden=false;del.disabled=true;
+      setTimeout(function(){nt.hidden=true;inp.value='';sync();},1800);
+    });
+  }
+
+  function initComp(f){
+    var ta=f.querySelector('.nfm-ta'),send=f.querySelector('.nfm-sendb'),file=f.querySelector('.nfm-file'),att=f.querySelector('.nfm-attach'),ht=f.querySelector('.nfm-ht');
+    var h0=ht.textContent,timer=0;
+    function sync(){send.disabled=!ta.value.trim();}
+    function go(){
+      if(!ta.value.trim())return;
+      ta.value='';file.value='';ht.textContent=h0;sync();ta.focus();
+      f.classList.remove('is-fly');void f.offsetWidth;f.classList.add('is-fly','is-sent');
+      clearTimeout(timer);
+      timer=setTimeout(function(){f.classList.remove('is-fly','is-sent');},1400);
+    }
+    sync();
+    ta.addEventListener('input',sync);
+    ta.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();go();}});
+    f.addEventListener('submit',function(e){e.preventDefault();go();});
+    att.addEventListener('click',function(){file.click();});
+    file.addEventListener('change',function(){ht.textContent=file.files[0]?'Attached: '+file.files[0].name:h0;});
+  }
+
+  function boot(sel,fn){[].forEach.call(document.querySelectorAll(sel),function(el){if(el.dataset.nfmInit)return;el.dataset.nfmInit='1';fn(el);});}
+  boot('.nfm-signin',initSignin);
+  boot('.nfm-reg',initReg);
+  boot('.nfm-del',initDel);
+  boot('.nfm-comp',initComp);
+})();</script>
+
